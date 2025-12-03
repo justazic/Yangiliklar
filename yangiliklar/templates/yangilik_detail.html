@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ yangilik.sarlavha }}</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            color: #dc3545; /* Qizil rang (E'tiborli yangilik uchun) */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-link:hover {
+            color: #333;
+            text-decoration: underline;
+        }
+
+        .detail-box {
+            border: 1px solid #eee;
+            padding: 25px;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .detail-box p {
+            margin-bottom: 10px;
+        }
+
+        .detail-box strong {
+            color: #555;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .kategoriya-link {
+            color: #17a2b8; /* Tiffani ko'k rangi */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+        
+        .kategoriya-link:hover {
+            color: #138496;
+            text-decoration: underline;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 20px 0;
+        }
+
+        .matn {
+            font-size: 1.05em;
+            color: #212529;
+            white-space: pre-wrap; /* linebreaks filtri uchun muhim */
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>{{ yangilik.sarlavha }}</h1>
+
+    <p><a href="{% url 'yangiliklar_bosh_sahifa' %}" class="back-link">← Barcha Yangiliklarga qaytish</a></p>
+
+    <div class="detail-box">
+        <p><strong>Kategoriya:</strong> 
+            <a href="{% url 'kategoriya_yangiliklari' kategoriya_id=yangilik.kategoriya.id %}" class="kategoriya-link">
+                {{ yangilik.kategoriya.nomi }}
+            </a>
+        </p>
+        
+        <p><strong>Chop etilgan sana:</strong> {{ yangilik.chop_etilgan_sana|date:"d M, Y (H:i)" }}</p>
+        
+        <hr>
+        
+        <p class="matn">{{ yangilik.matn|linebreaks }}</p>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .yangilik-karta {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .yangilik-karta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .yangilik-karta h2 {
+            font-size: 1.5em;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .yangilik-karta h2 a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .yangilik-karta h2 a:hover {
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        .kategoriya-nomi {
+            font-size: 0.9em;
+            color: #6c757d; 
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #e9ecef;
+        }
+
+        .kategoriya-nomi strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .batafsil-link {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+            transition: color 0.2s ease;
+        }
+
+        .batafsil-link:hover {
+            color: #1e7e34;
+            text-decoration: underline;
+        }
+
+        .sana {
+            display: block;
+            margin-top: 15px;
+            color: #999;
+            font-size: 0.85em;
+            border-top: 1px solid #f4f4f4;
+            padding-top: 10px;
+        }
+
+        .kategoriya-link {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #ffc107;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .kategoriya-link:hover {
+            background-color: #e0a800;
+        }
+
+        .matn {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>{{ title }}</h1>
+
+    <p>
+   <a href="{% url 'kategoriyalar_royxati' %}" class="kategoriya-link">Kategoriyalarni ko'rish (Barcha turlari)</a>
+    </p>
+
+    {% for yangilik in yangiliklar %}
+        <div class="yangilik-karta">
+            <h2><a href="{% url 'yangiliklar_detali' yangilik_id=yangilik.id %}">{{ yangilik.sarlavha }}</a></h2>
+            
+            <p class="kategoriya-nomi">
+                <strong>Kategoriya:</strong> {{ yangilik.kategoriya.nomi }}
+            </p>
+            
+            <p class="matn">
+                {{ yangilik.matn|truncatewords:40 }} 
+                <a href="{% url 'yangiliklar_detali' yangilik_id=yangilik.id %}" class="batafsil-link">Batafsil o'qish...</a>
+            </p>
+            
+            <small class="sana">Chop etilgan: {{ yangilik.chop_etilgan_sana|date:"d M, Y" }}</small>
+        </div>
+    {% empty %}
+        <p>Hozircha hech qanday yangilik chop etilmagan.</p>
+    {% endfor %}
+</div>
+</body>
+</html>

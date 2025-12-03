@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ kategoriya.nomi }} Yangiliklari</title>
+    
+    <style>
+        /* Zamonaviy yangiliklar sahifasi uchun CSS stillari */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* Ortga qaytish linki */
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.2s ease;
+        }
+        
+        .back-link:hover {
+            color: #333;
+            text-decoration: underline;
+        }
+
+        /* Karta uslubi */
+        .yangilik-karta {
+            background: #fff;
+            border-radius: 8px; /* Yumaloq burchaklar biroz kichikroq */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Yumshoq soyalar */
+            margin-bottom: 20px;
+            padding: 20px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .yangilik-karta:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sarlavha uslubi */
+        .yangilik-karta h2 {
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .yangilik-karta h2 a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .yangilik-karta h2 a:hover {
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        /* Batafsil link uslubi */
+        .batafsil-link {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 5px;
+            transition: color 0.2s ease;
+        }
+
+        .batafsil-link:hover {
+            color: #1e7e34;
+            text-decoration: underline;
+        }
+
+        /* Sana uslubi */
+        .sana {
+            display: block;
+            margin-top: 15px;
+            color: #999;
+            font-size: 0.8em;
+            border-top: 1px dashed #eee;
+            padding-top: 8px;
+        }
+        
+        /* Agar yangiliklar mavjud bo'lmasa */
+        .empty-message {
+            padding: 20px;
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>{{ kategoriya.nomi }} Yangiliklari</h1>
+    
+    <p>
+        <a href="{% url 'kategoriyalar_royxati' %}" class="back-link">← Ortga (Barcha Kategoriyalarga)</a>
+    </p>
+
+    {% for yangilik in yangiliklar %}
+        <div class="yangilik-karta">
+            <h2><a href="{% url 'yangiliklar_detali' yangilik_id=yangilik.id %}">{{ yangilik.sarlavha }}</a></h2>
+            <p>
+                {{ yangilik.matn|truncatewords:30 }} 
+                <a href="{% url 'yangiliklar_detali' yangilik_id=yangilik.id %}" class="batafsil-link">Batafsil...</a>
+            </p>
+            <small class="sana">Chop etilgan: {{ yangilik.chop_etilgan_sana|date:"d-M, H:i" }}</small>
+        </div>
+    {% empty %}
+        <p class="empty-message">Bu kategoriyada yangiliklar mavjud emas.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
